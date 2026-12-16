@@ -11,7 +11,7 @@ catalog:
   resend: ^6.34.1
   twilio: ^6.2.0
   typescript: ^7.0.2
-  vite: npm:@voidzero-dev/vite-plus-core@latest
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
   vite-plus: ^1.7.0
 overrides:
   vite@*: "catalog:"
@@ -22,6 +22,9 @@ overrides:
   "@vitest/browser": ">=5.0.5"
   "@vitest/ui": ">=5.0.5"
   vitest: ">=5.0.5"
+  ws: ">=8.23.0"
+  "semver@6": "^6.3.2"
+  "semver@7": "^7.8.6"
 peerDependencyRules:
   allowAny:
     - vite
