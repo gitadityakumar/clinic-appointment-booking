@@ -12,15 +12,14 @@
     "format": "vp fmt",
     "format:check": "vp fmt --check",
     "test": "vp test",
-    "test:bombadil": "mkdir -p bombadil-traces && bombadil browser test --headless --time-limit 30s --output-path bombadil-traces/check.bin http://localhost:3000 bombadil/specification.ts",
-    "test:bombadil:fuzz": "mkdir -p bombadil-traces && bombadil browser fuzz --headless --time-limit-fuzz 2m --time-limit-run 30s --output-path bombadil-traces/fuzz.bin http://localhost:3000 bombadil/specification.ts",
+    "test:bombadil": "vp run web#test:bombadil",
+    "test:bombadil:fuzz": "vp run web#test:bombadil:fuzz",
     "emulate": "emulate start --service resend,twilio",
     "build": "vp run web#build",
     "preview": "vp run web#preview",
     "ready": "vp check && vp test && vp run web#build"
   },
   "devDependencies": {
-    "@antithesishq/bombadil": "catalog:",
     "emulate": "catalog:",
     "vite-plus": "catalog:"
   },
