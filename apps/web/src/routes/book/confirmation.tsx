@@ -22,7 +22,7 @@ export const Route = createFileRoute("/book/confirmation")({
   loaderDeps: ({ search: { id } }) => ({ id }),
   loader: async ({ deps }) => {
     const { appointments } = await getAppointmentsFn();
-    const appointment = appointments.find((a) => a.id === deps.id) || appointments[0];
+    const appointment = deps.id ? (appointments.find((a) => a.id === deps.id) ?? null) : null;
     return {
       appointment,
     };

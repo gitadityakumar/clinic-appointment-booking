@@ -1,7 +1,7 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { clinicConfig } from "@clinic/config";
-import type { TimeSlot, OtpChannel } from "@clinic/core";
+import type { Service, TimeSlot, OtpChannel } from "@clinic/core";
 import {
   LightningIcon,
   CheckIcon,
@@ -28,7 +28,11 @@ export const Route = createFileRoute("/book/$serviceId")({
     const { services } = await getServicesFn();
     const service = services.find((s) => s.id === params.serviceId);
     if (!service) {
-      throw new Error("Service not found");
+      return {
+        service: null,
+        initialDateStr: "",
+        initialSlots: null,
+      };
     }
 
     const tomorrow = new Date();
@@ -53,6 +57,44 @@ export const Route = createFileRoute("/book/$serviceId")({
 
 function BookSlotPage() {
   const { service, initialDateStr, initialSlots } = Route.useLoaderData();
+
+  if (!service || !initialSlots) {
+    return (
+      <div className="page-wrap py-12 text-center space-y-4">
+        <h1 className="text-2xl font-bold text-[var(--sea-ink)]">Consultation Service Not Found</h1>
+        <p className="text-sm text-[var(--sea-ink-soft)]">
+          The requested consultation service does not exist or is no longer available.
+        </p>
+        <Link to="/book" className="demo-button inline-flex items-center gap-1.5">
+          <span>View Available Services</span>
+        </Link>
+      </div>
+    );
+  }
+
+  return (
+    <BookSlotForm service={service} initialDateStr={initialDateStr} initialSlots={initialSlots} />
+  );
+}
+
+function BookSlotForm({
+  service,
+  initialDateStr,
+  initialSlots,
+}: {
+  service: Service;
+  initialDateStr: string;
+  initialSlots: {
+    date: string;
+    serviceId: string;
+    serviceName: string;
+    durationMinutes: number;
+    isBlockedDay: boolean;
+    blockReason?: string | null;
+    slots: TimeSlot[];
+    fromCache: boolean;
+  };
+}) {
   const navigate = useNavigate();
   const { toast } = useToast();
 
