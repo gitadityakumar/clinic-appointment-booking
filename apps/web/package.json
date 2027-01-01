@@ -12,6 +12,8 @@
     "lint": "vp lint",
     "build": "vp build",
     "preview": "vp preview",
+    "test:bombadil": "mkdir -p bombadil-traces && bombadil browser test --headless --time-limit 30s --output-path bombadil-traces/check.bin http://localhost:3000 tests/bombadil/specification.ts",
+    "test:bombadil:fuzz": "mkdir -p bombadil-traces && bombadil browser fuzz --headless --time-limit-fuzz 2m --time-limit-run 30s --output-path bombadil-traces/fuzz.bin http://localhost:3000 tests/bombadil/specification.ts",
     "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
@@ -36,6 +38,7 @@
     "twilio": "catalog:"
   },
   "devDependencies": {
+    "@antithesishq/bombadil": "catalog:",
     "@cloudflare/vite-plugin": "^1.26.0",
     "@tailwindcss/typography": "^0.5.16",
     "@tanstack/devtools-vite": "0.8.5",

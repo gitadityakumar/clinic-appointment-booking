@@ -35,3 +35,7 @@ dist-ssr
 .tanstack
 .wrangler
 
+# Bombadil local traces
+**/bombadil-traces/
+
+

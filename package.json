@@ -12,6 +12,8 @@
     "format": "vp fmt",
     "format:check": "vp fmt --check",
     "test": "vp test",
+    "test:bombadil": "vp run web#test:bombadil",
+    "test:bombadil:fuzz": "vp run web#test:bombadil:fuzz",
     "emulate": "emulate start --service resend,twilio",
     "build": "vp run web#build",
     "preview": "vp run web#preview",
